@@ -10,23 +10,35 @@ int GetDigit(int x, int n){
     x = x % 10;
     return x;
 }
+int CalcHit(int x, int y, int n){
+    if(GetDigit(x , n) == GetDigit(y , n)){
+        return 1;
+    }else{
+        return 0;
+    }
+}
 
 int main(void){
-    int ans, count = 0;
+    int ans = -1, count = 0;
     srand((unsigned int)time(NULL));
     int x = rand()%10000;
 
+    //printf("%d",x);
     printf("数当てゲームをします。\n");
-    printf("整数を入力してください。\n");
+    printf("0-9999の整数を入力してください。\n%d :",count);
     scanf("%d", &ans);
     count++;
-    if(ans != x){
-        printf("%d\n", GetDigit(x ,0));
-        printf("%d\n", GetDigit(x ,1));
-        printf("%d\n", GetDigit(x ,2));
-        printf("%d\n", GetDigit(x ,3));
-    }else{
-        printf("正解です。%d回かかりました。\n", count);
+    while(ans != x){
+        int t = 0;
+        for(int i = 0; i < 4; i++){
+            t += CalcHit(x, ans, i);
+        }
+        printf("%dヒットです。\n", t);
+        printf("もう一度整数を入力してください。\n%d :",count);
+        scanf("%d", &ans);
+        count++;
     }
+    printf("正解です。%d回かかりました。\n", count);
+    
     return 0;
 }
