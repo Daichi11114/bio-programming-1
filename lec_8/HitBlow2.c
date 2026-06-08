@@ -7,13 +7,14 @@ void GetDigits(int x, int n, int dd[n]);
 void CountDigits(int array[4], int count_array[10]);
 int CalcScore(int x, int y);
 int min(int a, int b);
-bool ng(int x);
+int Hint(int input, bool ng[10000],int score);
 int main(void){
     int input = -1, count = 0;
+    bool ng[10000] = {false};
     srand((unsigned int)time(NULL));
     int x = rand()%10000;
 
-    //printf("%d",x);
+    printf("%d",x);
     printf("数当てゲームをします。\n");
    
     count++;
@@ -26,8 +27,20 @@ int main(void){
         }
 
         int score = CalcScore(x, input);
+
+        int ok_count = Hint(input, ng, score);
         
         printf("%dヒット,%dブローです。\n", score / 10, score % 10);
+        printf("あと%d候補あります。",ok_count);
+        if(ok_count < 10){
+            printf("残りの候補数は以下のとおりです。");
+            for(int i; i < 10000; i++){
+                if(ng[i] == false){
+                    printf("%04d ", i);
+                }
+            }
+            printf("\n");
+        }
         count++;
     }
     printf("正解です。%d回かかりました。\n", count);
@@ -85,9 +98,19 @@ int CalcScore(int x, int y){
 
     return score;
 }
-bool ng (int x){
+int Hint(int input, bool ng[10000],int score){
+    int ok = 0;
+
     for(int i = 0; i < 10000; i++){
-        bool a = ( if(CalcScore(x, i) != 0));
-        return a;
+        if(ng[i] == true){
+            continue;
+        }
+        if(score != CalcScore(input , i)){
+            ng[i] = true;
+        }
+        if(ng[i] == false){
+            ok++;
+        }
     }
+    return ok;
 }
