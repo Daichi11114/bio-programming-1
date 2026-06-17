@@ -38,8 +38,8 @@ int main(void) {
             printf("間違いです。\n");
         }
     }
-    int accuracy = (correct_count * 100) / round;
-    printf("正解率は%d%%です。", accuracy);
+    double accuracy = (correct_count * 100) / round;
+    printf("正解率は%.2f%%です。", accuracy);
 
     return 0;
 }
