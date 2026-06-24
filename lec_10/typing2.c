@@ -81,7 +81,7 @@ int main(void){
     }
     if (correct_count > high_score) {
         printf("最高記録を更新しました！\n");
-        high_score = correct_count; // 変数の最高記録を今回のスコアに更新
+        high_score = correct_count;
     } else {
         printf("これまでの最高記録は%dです。\n", high_score);
     }
